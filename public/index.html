@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Phone Price Tracker - SmartResale</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Pixel Phone Price Monitor</h1>
+            <p class="subtitle">Tracking SmartResale prices on BackMarket.com</p>
+        </header>
+
+        <div class="controls">
+            <button id="refreshBtn" class="btn btn-primary">
+                <span class="btn-icon">🔄</span> Refresh Prices
+            </button>
+            <div class="last-updated">
+                Last updated: <span id="lastUpdated">Loading...</span>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Listings</div>
+                <div class="stat-value" id="statCount">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Average Price</div>
+                <div class="stat-value" id="statAvg">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Lowest Price</div>
+                <div class="stat-value" id="statMin">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Highest Price</div>
+                <div class="stat-value" id="statMax">-</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Current Listings</h2>
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+                <p>Loading price data...</p>
+            </div>
+            <div id="errorState" class="error" style="display: none;">
+                <p>Error loading data. Please try again.</p>
+            </div>
+            <div id="phoneList" class="phone-grid"></div>
+        </div>
+
+        <footer>
+            <p>Data sourced from BackMarket.com | Auto-refreshes every 5 minutes</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
